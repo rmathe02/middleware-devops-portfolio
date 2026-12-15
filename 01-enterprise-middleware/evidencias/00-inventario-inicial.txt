@@ -1,0 +1,62 @@
+== Sistema
+ Static hostname: srv2230367
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 622b21172b76482a928702418a8669f6
+         Boot ID: 9ed9b6ab83b547dd8dbb209c50d3a15f
+  Virtualization: kvm
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 6.8.0-155-generic
+    Architecture: x86-64
+ Hardware Vendor: QEMU
+  Hardware Model: Standard PC _i440FX + PIIX, 1996_
+Firmware Version: rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org
+   Firmware Date: Tue 2014-04-01
+    Firmware Age: 12y 8month 2w
+6.8.0-155-generic
+== CPU/RAM/Disco
+4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi        12Gi        25Mi       2.0Gi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       193G   29G  164G  15% /
+== Zona horaria
+                Time zone: Etc/UTC (UTC, +0000)
+              NTP service: active
+== Puertos en escucha
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=808,fd=3),("systemd",pid=1,fd=190))
+LISTEN 0      512        127.0.0.1:34553      0.0.0.0:*    users:(("2.1.345-0cb6427",pid=1554,fd=12))            
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=525,fd=17))             
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=525,fd=15))             
+LISTEN 0      32         127.0.0.1:5901       0.0.0.0:*    users:(("x11vnc",pid=744,fd=8))                       
+LISTEN 0      32         127.0.0.1:5900       0.0.0.0:*    users:(("x11vnc",pid=741,fd=8))                       
+LISTEN 0      32             [::1]:5900          [::]:*    users:(("x11vnc",pid=741,fd=9))                       
+LISTEN 0      32             [::1]:5901          [::]:*    users:(("x11vnc",pid=744,fd=9))                       
+LISTEN 0      4096            [::]:22            [::]:*    users:(("sshd",pid=808,fd=4),("systemd",pid=1,fd=191))
+== Firewall
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+== Docker/NGINX/Java ya instalados?
+Docker version 29.10.1, build c48360f
+Command 'nginx' not found, but can be installed with:
+sudo apt install nginx
+Command 'java' not found, but can be installed with:
+sudo apt install default-jre              # version 2:1.17-75, or
+sudo apt install openjdk-17-jre-headless  # version 17.0.19+10-1~24.04.2
+sudo apt install openjdk-21-jre-headless  # version 21.0.11+10-1~24.04.2
+sudo apt install openjdk-11-jre-headless  # version 11.0.31+11-1ubuntu1~24.04.2
+sudo apt install openjdk-25-jre-headless  # version 25.0.3+9-2~24.04.2
+sudo apt install openjdk-8-jre-headless   # version 8u492-ga~us2-0ubuntu1~24.04.1
+sudo apt install openjdk-19-jre-headless  # version 19.0.2+7-4
+sudo apt install openjdk-20-jre-headless  # version 20.0.2+9-1
+sudo apt install openjdk-22-jre-headless  # version 22~22ea-1

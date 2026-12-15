@@ -1,0 +1,9 @@
+target/
+*.war
+*.jar
+*.tar.gz
+*.zip
+.env
+*.retry
+vault-pass.txt
+**/secrets/
