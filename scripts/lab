@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Uso: lab status | lab start <servicio...> | lab stop [servicio...]
+SERVICIOS="nginx tomcat@server1 tomcat@server2 eap-domain wls-nodemanager wls-admin jenkins"
+CONTENEDORES="registry sftp-src qm1 qm2 labdb"
+accion="${1:-status}"; shift || true
+case "$accion" in
+  status)
+    echo "== MT5 ==";  systemctl is-active mt5 mt5real
+    echo "== RAM ==";  free -h | head -2
+    echo "== lab.slice =="; systemctl show lab.slice -p MemoryCurrent
+    echo "== Servicios del lab =="
+    for s in $SERVICIOS k3s; do printf "%-16s %s\n" "$s" "$(systemctl is-active $s 2>/dev/null)"; done
+    echo "== Contenedores =="; docker ps --format '{{.Names}}\t{{.Status}}' ;;
+  start)
+    [ $# -eq 0 ] && { echo "Indica qué arrancar, p. ej.: lab start nginx tomcat@server1 tomcat@server2"; exit 1; }
+    for s in "$@"; do sudo systemctl start "$s" && echo "▶ $s"; done ;;
+  stop)
+    lista="${*:-$SERVICIOS}"
+    for s in $lista; do systemctl is-active --quiet "$s" && sudo systemctl stop "$s" && echo "■ $s"; done
+    if [ $# -eq 0 ] || [[ " $* " == *" k3s "* ]]; then
+      systemctl is-active --quiet k3s && { sudo systemctl stop k3s; sudo /usr/local/bin/k3s-killall.sh >/dev/null 2>&1; echo "■ k3s"; }
+    fi
+    if [ $# -eq 0 ]; then
+      for c in $CONTENEDORES; do docker stop "$c" >/dev/null 2>&1 && echo "■ $c"; done
+    fi ;;
+  *) echo "Uso: lab status | lab start <servicio...> | lab stop [servicio...]" ;;
+esac
